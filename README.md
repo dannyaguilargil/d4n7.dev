@@ -1,43 +1,24 @@
 # d4n7.dev
 
-Portafolio personal inspirado en programación y cultura hacker, con águila cibernética interactiva, terminal y diseño adaptable a móviles.
+Portafolio de desarrollo de software y automatización en Cúcuta. React 19 genera HTML durante la compilación. El navegador activa los controles sobre el HTML existente. Node.js sirve los recursos y Three.js se carga en un módulo separado.
 
-## Desarrollo local
+## Desarrollo
 
-No requiere instalación de dependencias ni compilación:
+Con Node.js 22 y npm, ejecuta `npm ci` y `npm run dev`. Abre http://localhost:3000. Para aplicar cambios, detén el servidor y vuelve a ejecutar `npm run dev`. Usa `npm test` para compilar y probar el resultado.
 
-```sh
-python3 -m http.server 4173
-```
+## SiteGround
 
-Abre http://localhost:4173.
+Importa la raíz del repositorio como proyecto Node.js 22. Usa npm, `npm run build` y `npm start`. La plataforma asigna PORT. El dominio canónico es https://d4n7.dev/. Verifica HTTPS antes de enviar https://d4n7.dev/sitemap.xml en Google Search Console.
 
-## Archivos
+Para habilitar el botón de Eliot define ELIOT_WHATSAPP en el entorno del servidor con el indicativo y el número, solo dígitos. En desarrollo puedes copiar .env.example a .env. Si falta el valor, se oculta el botón. La redirección permite conocer el número a quien visite el enlace.
 
-- `index.html`: estructura, perfil y contenido.
-- `style.css`: estilos y diseño responsive.
-- `app.js`: terminal, fichas y controles, terminal, fichas y controles.
+## Mantenimiento
 
-La escena 3D respeta la preferencia de movimiento reducido y puede pausarse manualmente. Las tipografías se cargan desde Google Fonts, con fuentes locales de respaldo.
+- src/App.jsx contiene la presentación, los servicios y el contacto.
+- src/projects.jsx contiene los datos e iconos de las fichas.
+- src/ProjectsView.jsx y src/Terminal.jsx controlan las interacciones.
+- src/page.jsx incluye metadatos y datos estructurados.
+- src/eagle3d.js utiliza Three.js 0.180.0 con licencia MIT incluida en vendor/three. El águila sigue el desplazamiento y respeta la preferencia de movimiento reducido.
+- scripts/build.mjs produce dist. El servidor solo permite recursos de su lista pública.
 
-## Personalización
-
-Ghost Protocol y Syntax Studio son proyectos de muestra. Null Space es un concepto de geometría generativa. Confirma o reemplaza el perfil, tecnologías y proyectos antes de presentar el sitio como portafolio profesional. Añade tus enlaces y contacto reales: el botón actual solo copia el dominio.
-
-## Publicación
-
-El sitio se puede alojar en cualquier servidor de archivos estáticos, sirviendo estos tres archivos desde la raíz. Subir cambios a este repositorio no activa por sí solo un despliegue.
-
-El dominio deseado es `d4n7.dev`. La conexión DNS y el proveedor de hosting se configuran por separado.
-
-## Águila 3D con Three.js
-
-`eagle3d.js` construye una escultura mecánica de geometría real: plumas con relieve, pecho acorazado, pico curvo, garras, sensores, conductores luminosos y articulaciones en cuello, hombros y alas. Los materiales físicos reciben iluminación de estudio y reflejos de entorno. No se usan imágenes para el render 3D, salvo la etiqueta del pecho; la ilustración original solo es respaldo cuando WebGL no está disponible.
-
-El scroll controla el recorrido reversible entre títulos. El ave permanece sólida y aletea durante el trayecto, con movimiento de muñecas retrasado respecto de los hombros y una inclinación ligada a la velocidad del scroll. En reposo respira y orienta la cabeza sutilmente hacia el cursor. Pausar movimiento y la preferencia de movimiento reducido desactivan el vuelo.
-
-Three.js 0.180.0 está incluido en `vendor/three/` con su licencia MIT; no requiere servicios externos para cargar la escena. Sirve el proyecto mediante HTTP para los módulos ES. El render limita la densidad de píxeles y se suspende al ocultar la pestaña.
-
-### Paleta y vuelo direccional
-
-La paleta del águila sigue los colores de la página: metal grafito oscuro, reflejos plateados y detalles luminosos verde lima. Las placas del pecho, la cresta y las filas de plumas tienen acabados diferenciados. El sentido del scroll controla la inclinación del cuerpo y el pico para ascender o descender; en portada mueve las alas lentamente incluso sin desplazamiento.
+Revisa los cambios antes de publicarlos. Mantén las credenciales y los datos privados fuera del repositorio, del contenido de React y de los archivos generados.

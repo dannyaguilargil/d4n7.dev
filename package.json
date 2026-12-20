@@ -1,0 +1,23 @@
+{
+  "name": "d4n7.dev",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "start": "node server.js",
+    "dev": "npm run build && node server.js",
+    "test": "npm run build && node --test",
+    "format": "prettier --write src scripts test server.js"
+  },
+  "dependencies": {
+    "esbuild": "0.28.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "prettier": "3.10.3"
+  }
+}

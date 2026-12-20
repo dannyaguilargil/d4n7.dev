@@ -4,3 +4,14 @@ Thumbs.db
 .env.*
 !.env.example
 node_modules/
+dist/
+.build/
+coverage/
+*.log
+*.pem
+*.key
+*.p12
+.npmrc
+.vscode/
+.idea/
+.openai/
